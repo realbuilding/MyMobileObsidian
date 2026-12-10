@@ -4,6 +4,7 @@ import { setStyle } from "./features/styleInjector";
 import { PROJECT_TODO_SEPARATOR_ID, projectTodoSeparatorCss } from "./features/projectTodoSeparator";
 import { STRIKETHROUGH_DIM_ID, STRIKETHROUGH_DIM_CSS } from "./features/strikethroughDim";
 import { TASKS_CLEAN_ID, TASKS_CLEAN_CSS } from "./features/tasksClean";
+import { registerCopyNote } from "./features/copyNote";
 import {
 	QUICK_ADD_TASK_CSS,
 	QUICK_ADD_TASK_ID,
@@ -19,6 +20,7 @@ export default class MyMobilePlugin extends Plugin {
 		await this.loadSettings();
 		this.addSettingTab(new MyMobileSettingTab(this.app, this));
 		this.applyFeatures();
+		registerCopyNote(this);
 
 		this.addCommand({
 			id: "quick-add-task",
